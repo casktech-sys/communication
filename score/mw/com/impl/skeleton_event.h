@@ -265,7 +265,9 @@ Result<void> SkeletonEvent<SampleDataType>::Send(SampleAllocateePtr<EventType> s
 template <typename SampleDataType>
 Result<SampleAllocateePtr<SampleDataType>> SkeletonEvent<SampleDataType>::Allocate() noexcept
 {
-    if (skeleton_event_mock_ != nullptr)
+    // Demo: a change that only improves readability
+    const bool is_mocked = skeleton_event_mock_ != nullptr;
+    if (is_mocked)
     {
         return skeleton_event_mock_->Allocate();
     }
