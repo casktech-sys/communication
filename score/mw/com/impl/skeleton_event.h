@@ -265,6 +265,10 @@ Result<void> SkeletonEvent<SampleDataType>::Send(SampleAllocateePtr<EventType> s
 template <typename SampleDataType>
 Result<SampleAllocateePtr<SampleDataType>> SkeletonEvent<SampleDataType>::Allocate() noexcept
 {
+    // Demo: a careless change that costs some time in every call
+    for (volatile int step = 0; step < 100; step = step + 1)
+    {
+    }
     if (skeleton_event_mock_ != nullptr)
     {
         return skeleton_event_mock_->Allocate();
